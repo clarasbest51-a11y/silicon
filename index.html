@@ -1,0 +1,173 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibes only</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .linkbio-card {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .teal-header {
+            background: linear-gradient(90deg, #14b8a6, #22d3ee);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(90deg, #14b8a6, #f472b6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gradient-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgb(20 184 166 / 0.5);
+        }
+        
+        .social-icon {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.15) rotate(8deg);
+            color: #f472b6;
+        }
+        
+        .profile-pic {
+            border: 6px solid #14b8a6;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md mx-auto linkbio-card rounded-3xl overflow-hidden border border-zinc-800">
+        
+        <!-- Top gradient bar (exactly like the screenshot) -->
+        <div class="teal-header h-2"></div>
+        
+        <div class="px-8 pt-8 pb-10">
+            
+            <!-- Profile Picture -->
+            <div class="flex justify-center mb-6">
+                <div class="relative">
+                    <img 
+                        id="profile-img"
+                        src=940790da-ab57-4565-9630-122af9828b66.jfif
+                        alt="Charlotte Pizzaa"
+                        class="profile-pic w-32 h-32 rounded-full object-cover shadow-2xl">
+                    <div class="absolute bottom-1 right-1 bg-green-400 w-6 h-6 rounded-full border-4 border-black flex items-center justify-center">
+                        <i class="fas fa-check text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Name + Emojis -->
+            <h1 class="text-3xl font-bold text-white text-center tracking-tight">
+               Thee Feizah
+                <span class="text-4xl">😊</span>
+            </h1>
+            
+            <!-- Bio -->
+            <p class="text-zinc-400 text-center mt-3 text-lg font-medium">
+                Vibing zone, its all yummy from the start to the end <br>You'r going to love it.
+            </p>
+            
+            <!-- Big Telegram Button -->
+            <div class="mt-10">
+                <a href="https://t.me/teensvibing" 
+                   target="_blank"
+                   class="gradient-button flex items-center justify-center gap-3 text-white font-semibold text-xl py-5 px-8 rounded-2xl w-full pulse">
+                    <i class="fab fa-telegram-plane text-3xl"></i>
+                    <span>click the link to contact me telegram</span>
+                </a>
+            </div>
+            
+            <!-- Social Icons -->
+            <div class="flex justify-center gap-8 mt-12">
+                <!-- Facebook -->
+                <a href="https://facebook.com/yourpage" target="_blank" 
+                   class="social-icon text-white hover:text-[#1877f2] text-4xl">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://instagram.com/yourpage" target="_blank" 
+                   class="social-icon text-white hover:text-[#e1306c] text-4xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                
+                <!-- Twitter / X -->
+                <a href="https://twitter.com/yourpage" target="_blank" 
+                   class="social-icon text-white hover:text-[#1da1f2] text-4xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Pink bottom section (exactly like screenshot) -->
+        <div class="h-32 bg-gradient-to-b from-pink-500 to-pink-600"></div>
+        
+        <!-- Linkbio branding -->
+        <div class="bg-black py-6 flex flex-col items-center border-t border-zinc-800">
+            <div class="flex items-center gap-2 text-zinc-500 text-sm">
+                <i class="fas fa-link"></i>
+                <span class="font-medium tracking-widest">Linkbio</span>
+            </div>
+            <p class="text-[10px] text-zinc-600 mt-1">Made with ❤️ around the globe all for you</p>
+        </div>
+    </div>
+    
+    <script>
+        // Tailwind script
+        tailwind.config = {
+            content: [],
+            theme: {
+                extend: {}
+            }
+        }
+        
+        // Make profile picture clickable (fun interactivity)
+        document.getElementById('profile-img').addEventListener('click', () => {
+            const img = document.getElementById('profile-img');
+            img.style.transform = 'rotate(360deg) scale(1.2)';
+            setTimeout(() => {
+                img.style.transform = 'rotate(0deg) scale(1)';
+            }, 600);
+        });
+        
+        // Keyboard shortcut: press "T" to highlight Telegram button (demo interactivity)
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 't') {
+                const btn = document.querySelector('.gradient-button');
+                btn.classList.add('!scale-110', '!shadow-2xl');
+                setTimeout(() => {
+                    btn.classList.remove('!scale-110', '!shadow-2xl');
+                }, 300);
+            }
+        });
+        
+        console.log('%c✅ Your reactive Linkbio page is ready! Fully responsive + interactive hover/pulse/click effects. Just replace the links and image.', 'color:#14b8a6; font-size:14px');
+    </script>
+</body>
+</html>
